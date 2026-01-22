@@ -1,0 +1,11 @@
+--- a/node_modules/expo-print/android/src/main/java/expo/modules/print/PrintModule.kt
++++ b/node_modules/expo-print/android/src/main/java/expo/modules/print/PrintModule.kt
+@@ -146,7 +146,7 @@
+   }
+ 
+   private fun getNewPdfPath(context: Context): String {
+-    val activity = activityProvider?.currentActivity ?: throw IllegalStateException("Activity not found")
++    val activity = requireNotNull(activityProvider?.currentActivity) { "Activity not found" }
+     val cacheDir = context.cacheDir
+     val pdfDir = File(cacheDir, "pdf")
+     if (!pdfDir.exists()) {
